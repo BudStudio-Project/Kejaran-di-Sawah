@@ -77,7 +77,7 @@ document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault
 </head>
 <body>
 <div id="w"><div id="h"><span id="s">Skor 0</span><span id="b"></span></div><canvas id="j" hidden></canvas><button id="mt" aria-label="Meteor" hidden>☄️</button><button id="sl" aria-label="Slash of End World">⚔️</button><button id="hw" aria-label="Howitzer" hidden>💥</button><div id="ln"></div><div id="rtx" aria-live="polite"></div><div class="bar" id="lt"></div><div class="bar" id="lb"></div><div class="jp" style="right:4%"><b lang="ja">領域展開</b><small>DOMAIN EXPANSION</small></div><div class="jp" style="left:4%;animation-delay:2.1s"><b lang="ja">無限アンコット！</b><small>THE UNLIMITED ANGKOT!</small></div><button id="dx" aria-label="Domain Expansion">🌀</button><button id="pd" aria-label="Pendirian">🗿</button><button id="rt" aria-label="Ritual">🕯️</button><div id="dp" hidden><button id="dl" aria-label="Domain sebelumnya">◀</button><button id="dn"></button><button id="dr" aria-label="Domain berikutnya">▶</button></div><div id="cx"></div><button id="cgk" aria-label="Cangkul" style="position:absolute;right:168px;bottom:134px;width:52px;height:52px;padding:0;border-radius:50%;font-size:22px;background:#8a5a2b;touch-action:none">⛏️</button><button id="toa" aria-label="Toa Masjid" style="position:absolute;right:14px;top:130px;width:52px;height:52px;padding:0;border-radius:50%;background:#0b5d2a">📢</button><button id="lr" aria-label="Lari" aria-pressed="false">🏃</button><button id="mo" aria-label="Pinjam Motor Bapak">🏍️</button><button id="pr" aria-label="Parade">🚓</button><button id="f" aria-label="Serang">🔥</button>
-<div id="o"><h1>Kejaran<br>di Sawah</h1><p style="margin:0;font-size:13px;color:#ffd23f">VERSI 3</p><p id="slogan">Petualangan Pak Bowo di kampung</p><p id="m" hidden>Kamu Pak Bowo Bianto. Jaga kelakuan di kampung: orang-orangan sawah marah kalau tanah kebanyakan dicangkul, Pak RT datang kalau kamu bikin onar, dan awas sawah yang hidup! Geser di sisi kiri layar untuk berlari, geser di sisi kanan untuk memutar kamera dan melihat ke atas atau bawah. Tekan 🔥 (atau spasi) untuk membakar musuh sebentar. Ambil caping untuk bonus. Senjata disembunyikan di belakang bangunan, dan cahayanya baru terlihat dari dekat: Howitzer (oranye), Staff of Apocalypse (ungu), dan Pedang (biru). Ormas Pemburu Hajatan melempar rendang ke musuh, kalau tidak sedang makan. Awas Pak Sugeng: dia suka menangkap, membanting, dan menendang siapa saja! Awas juga Emak-emak The Lord of Road: seinnya selalu kebalik dan tidak bisa dihentikan! Cari Pedang Legendaris Pemburu Budi! Bakso Pocong mementalkan musuh, dan bikin kamu ngebut kalau ketabrak! ⚠️ Ada jumpscare dan suara keras!</p><button id="go">▶ Main</button><button id="cara" aria-expanded="false">📖 Cara main</button></div></div>
+<div id="o"><h1>Kejaran<br>di Sawah</h1><p style="margin:0;font-size:13px;color:#ffd23f">VERSI 4</p><p id="slogan">Petualangan Pak Bowo di kampung</p><p id="m" hidden>Kamu Pak Bowo Bianto. Jaga kelakuan di kampung: orang-orangan sawah marah kalau tanah kebanyakan dicangkul, Pak RT datang kalau kamu bikin onar, dan awas sawah yang hidup! Geser di sisi kiri layar untuk berlari, geser di sisi kanan untuk memutar kamera dan melihat ke atas atau bawah. Tekan 🔥 (atau spasi) untuk membakar musuh sebentar. Ambil caping untuk bonus. Senjata disembunyikan di belakang bangunan, dan cahayanya baru terlihat dari dekat: Howitzer (oranye), Staff of Apocalypse (ungu), dan Pedang (biru). Ormas Pemburu Hajatan melempar rendang ke musuh, kalau tidak sedang makan. Awas Pak Sugeng: dia suka menangkap, membanting, dan menendang siapa saja! Awas juga Emak-emak The Lord of Road: seinnya selalu kebalik dan tidak bisa dihentikan! Cari Pedang Legendaris Pemburu Budi! Bakso Pocong mementalkan musuh, dan bikin kamu ngebut kalau ketabrak! ⚠️ Ada jumpscare dan suara keras!</p><button id="go">▶ Main</button><button id="cara" aria-expanded="false">📖 Cara main</button></div></div>
 <div id="err" role="alert" hidden style="position:fixed;left:12px;right:12px;top:50%;transform:translateY(-50%);max-height:70%;overflow:auto;z-index:99;padding:16px;border-radius:12px;background:#7a0d16;color:#fff;font:13px/1.5 monospace;white-space:pre-wrap;user-select:text"><b>ADA ERROR</b> (ketuk untuk tutup)
 </div>
 <script>
@@ -2082,7 +2082,9 @@ reset();requestAnimationFrame(loop);
   // Status dibaca langsung dari variabel game
   function pilih() {
     if (!document.getElementById('o').hidden || window.jeda) return 'menu';
-    // ultraviolence & overload tidak bisa ditimpa lagu domain
+    // lagu Hajatan milik Pak Bowo menimpa semuanya, termasuk ultraviolence & overload
+    if (domeOn && jenis === 1) return 'hajatan';
+    // selain itu, ultraviolence & overload tidak bisa ditimpa lagu domain
     if (ultra) return 'ultraviolence';
     if (overload) return 'overload';
     if (domeOn || rtFase || pjEnd ||
@@ -2097,7 +2099,7 @@ reset();requestAnimationFrame(loop);
     if (!data) { audio.removeAttribute('src'); audio.load(); return; }
     audio.src = data;
     audio.loop = !nama.startsWith('utama');
-    audio.currentTime = posisi[nama] || 0;
+    audio.currentTime = nama === 'hajatan' ? 0 : posisi[nama] || 0;
   }
 
   // Fade pakai GainNode, karena iPhone mengabaikan audio.volume
