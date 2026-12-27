@@ -1955,7 +1955,7 @@ const dekat=on&&!p.down&&[10,-10].some(x=>Math.hypot(P(p).x-x,P(p).z-66)<5);toko
 tombolMakan.forEach((b,i)=>b.style.opacity=uang>=MENU[i][1]?1:.45);
 $('s').textContent+=' | 💰 Rp'+uang.toLocaleString('id-ID')+' | 🍚 '+Math.ceil(kenyang)+'%';hariTick();jumatTick();tugasTick();rumahTick();musimTick(dt);tidurTick();capingTick();meterTick(dt)}
 // DUEL DI LAPANGAN BOLA
-{const LAWAN=[['Pak RT',0xc9a227,6,'#ff3b3b'],['Dukun Merah',0x9b111e,7,'#ff1f6b'],['Mbah Darmo',0xf2ead8,8,'#ffd23f'],['Udin',0x1f2937,6.5,'#7fdcff']];
+;(()=>{const LAWAN=[['Pak RT',0xc9a227,6,'#ff3b3b'],['Dukun Merah',0x9b111e,7,'#ff1f6b'],['Mbah Darmo',0xf2ead8,8,'#ffd23f'],['Udin',0x1f2937,6.5,'#7fdcff']];
 const el=(tag,css,par,teks='')=>{const e=document.createElement(tag);e.style.cssText=css;e.textContent=teks;par.appendChild(e);return e};
 const BTN='display:block;width:100%;max-width:320px;margin:8px auto;padding:14px;font-size:18px;font-weight:800;border-radius:12px;border:2px solid #fff;background:#222;color:#fff;touch-action:none';
 const buka=el('button','position:absolute;left:50%;bottom:210px;transform:translateX(-50%);display:none;z-index:6;padding:12px 20px;font-size:18px;font-weight:800;border-radius:24px;background:#ffd23f;color:#000',wrap,'⚔️ Duel');
@@ -1986,7 +1986,7 @@ const bar=el('div','position:relative;height:40px;margin:14px auto;width:100%;ma
 const b=tbl('⚫ PUKUL!',()=>{});b.style.minHeight='100px';b.onpointerdown=e=>{e.preventDefault();b.onpointerdown=null;gen++;const kena=Math.abs(pos-.5)<.07;kena?kita++:dia++;thud(kena?400:80);
 el('h2','color:'+(kena?'#ff2b2b':'#aaa'),ui,kena?'黒閃 BLACK FLASH!':'Meleset!');const g=gen;setTimeout(()=>{if(g!==gen)return;if(kita===2||dia===2)selesai(kita===2);else{ronde++;babak()}},900)};
 jalan(dt=>{u+=dt*speed;pos=1-Math.abs((u%2)-1);j.style.left='calc('+pos*100+'% - 2px)'})};babak()}
-buka.onclick=menu;setInterval(()=>{const L=LAPANGAN;buka.style.display=on&&!duel&&!window.jeda&&!p.down&&Math.abs(P(p).x-L.x)<L.w/2&&Math.abs(P(p).z-L.z)<L.d/2?'block':'none'},250)}
+buka.onclick=menu;setInterval(()=>{const L=LAPANGAN;buka.style.display=on&&!duel&&!window.jeda&&!p.down&&Math.abs(P(p).x-L.x)<L.w/2&&Math.abs(P(p).z-L.z)<L.d/2?'block':'none'},250)})();
 // WARGA SIANG HARI: pasar, SD, lapangan, kuburan (malam sepi)
 {const grup=new T.Group();S.add(grup);const warga=[];
 const W=(x,z,warna,aksi,hadap=0,k=1)=>{const h=person(warna);grup.add(h);h.position.set(x,0,z);h.rotation.y=hadap;h.scale.setScalar(k);h.traverse(o=>o.castShadow=false);warga.push({h,aksi,x,z,hadap,f:warga.length*1.3});return h};
